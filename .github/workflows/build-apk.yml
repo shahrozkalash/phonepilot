@@ -1,0 +1,33 @@
+name: Build APK
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip source
+        run: unzip -o phonepilot_src.zip && ls
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.10.2' }
+      - name: Download bundled Vosk voice models
+        run: |
+          set -e
+          mkdir -p app/src/main/assets/model-en-in app/src/main/assets/model-hi
+          curl -L --fail --retry 3 -o /tmp/model-en-in.zip https://alphacephei.com/vosk/models/vosk-model-small-en-in-0.4.zip
+          curl -L --fail --retry 3 -o /tmp/model-hi.zip https://alphacephei.com/vosk/models/vosk-model-small-hi-0.22.zip
+          unzip -q /tmp/model-en-in.zip -d /tmp/model-en-in
+          unzip -q /tmp/model-hi.zip -d /tmp/model-hi
+          cp -r /tmp/model-en-in/vosk-model-small-en-in-0.4/. app/src/main/assets/model-en-in/
+          cp -r /tmp/model-hi/vosk-model-small-hi-0.22/. app/src/main/assets/model-hi/
+          rm -f app/src/main/assets/model-en-in/.gitkeep app/src/main/assets/model-hi/.gitkeep
+          test -d app/src/main/assets/model-en-in/am
+          test -d app/src/main/assets/model-hi/am
+      - run: gradle wrapper --gradle-version 8.10.2
+      - run: ./gradlew assembleDebug --stacktrace
+      - run: ls -lh app/build/outputs/apk/debug/app-debug.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phonepilot-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
