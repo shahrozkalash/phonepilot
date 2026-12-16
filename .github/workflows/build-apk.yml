@@ -26,6 +26,15 @@ jobs:
           rm -f app/src/main/assets/model-en-in/.gitkeep app/src/main/assets/model-hi/.gitkeep
           test -d app/src/main/assets/model-en-in/am
           test -d app/src/main/assets/model-hi/am
+      - name: Download sherpa-onnx AAR + WeSpeaker model (v2.0 voice)
+        run: |
+          set -e
+          mkdir -p app/libs app/src/main/assets
+          curl -L --fail --retry 3 -o app/libs/sherpa-onnx.aar https://github.com/k2-fsa/sherpa-onnx/releases/download/v2.0.4/sherpa-onnx-2.0.4.aar
+          curl -L --fail --retry 3 -o app/src/main/assets/wespeaker_en_voxceleb_resnet34_LM.onnx https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-recongition-models/wespeaker_en_voxceleb_resnet34_LM.onnx
+          test "$(stat -c%s app/libs/sherpa-onnx.aar)" = "58117176"
+          test "$(stat -c%s app/src/main/assets/wespeaker_en_voxceleb_resnet34_LM.onnx)" = "26530589"
+          ls -lh app/libs/sherpa-onnx.aar app/src/main/assets/wespeaker_en_voxceleb_resnet34_LM.onnx
       - run: gradle wrapper --gradle-version 8.10.2
       - run: ./gradlew assembleDebug --stacktrace
       - run: ls -lh app/build/outputs/apk/debug/app-debug.apk
@@ -35,6 +44,6 @@ jobs:
           path: app/build/outputs/apk/debug/app-debug.apk
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.9
-          name: PhonePilot v1.9 - calm voice + red-team hardened
+          tag_name: v2.0
+          name: PhonePilot v2.0 - speaker verification (train my voice)
           files: app/build/outputs/apk/debug/app-debug.apk
