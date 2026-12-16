@@ -44,6 +44,6 @@ jobs:
           path: app/build/outputs/apk/debug/app-debug.apk
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: v2.3
-          name: PhonePilot v2.3 - training save verified
+          tag_name: v2.4
+          name: PhonePilot v2.4 - wake fix + fast talk
           files: app/build/outputs/apk/debug/app-debug.apk
