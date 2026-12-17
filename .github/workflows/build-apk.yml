@@ -44,6 +44,6 @@ jobs:
           path: app/build/outputs/apk/debug/app-debug.apk
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: v2.8
-          name: PhonePilot v2.8 - English spoken default
+          tag_name: v2.9
+          name: PhonePilot v2.9 - fast offline + settings search
           files: app/build/outputs/apk/debug/app-debug.apk
