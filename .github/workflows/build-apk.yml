@@ -35,6 +35,23 @@ jobs:
           test "$(stat -c%s app/libs/sherpa-onnx.aar)" = "58117176"
           test "$(stat -c%s app/src/main/assets/wespeaker_en_voxceleb_resnet34_LM.onnx)" = "26530589"
           ls -lh app/libs/sherpa-onnx.aar app/src/main/assets/wespeaker_en_voxceleb_resnet34_LM.onnx
+      - name: Download sherpa KWS wake model (v2.12)
+        run: |
+          set -e
+          mkdir -p app/src/main/assets/kws
+          curl -L --fail --retry 3 -o /tmp/kws.tar.bz2 https://github.com/k2-fsa/sherpa-onnx/releases/download/kws-models/sherpa-onnx-kws-zipformer-gigaspeech-3.3M-2024-01-01.tar.bz2
+          test "$(sha256sum /tmp/kws.tar.bz2 | cut -d' ' -f1)" = "f170013b4716e41b62b9bfd809687c207cef798ef9bc6534d524e17af9b6561a"
+          tar xjf /tmp/kws.tar.bz2 -C /tmp
+          d=/tmp/sherpa-onnx-kws-zipformer-gigaspeech-3.3M-2024-01-01
+          cp $d/encoder-epoch-12-avg-2-chunk-16-left-64.int8.onnx app/src/main/assets/kws/encoder.int8.onnx
+          cp $d/decoder-epoch-12-avg-2-chunk-16-left-64.int8.onnx app/src/main/assets/kws/decoder.int8.onnx
+          cp $d/joiner-epoch-12-avg-2-chunk-16-left-64.int8.onnx app/src/main/assets/kws/joiner.int8.onnx
+          cp $d/tokens.txt app/src/main/assets/kws/tokens.txt
+          test "$(stat -c%s app/src/main/assets/kws/encoder.int8.onnx)" = "4807159"
+          test "$(stat -c%s app/src/main/assets/kws/decoder.int8.onnx)" = "277985"
+          test "$(stat -c%s app/src/main/assets/kws/joiner.int8.onnx)" = "163380"
+          test "$(stat -c%s app/src/main/assets/kws/tokens.txt)" = "5006"
+          ls -lh app/src/main/assets/kws/
       - run: gradle wrapper --gradle-version 8.10.2
       - run: ./gradlew assembleDebug --stacktrace
       - run: ls -lh app/build/outputs/apk/debug/app-debug.apk
@@ -44,6 +61,6 @@ jobs:
           path: app/build/outputs/apk/debug/app-debug.apk
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: v2.11
-          name: PhonePilot v2.11 - wake mic fix
+          tag_name: v2.12
+          name: PhonePilot v2.12 - KWS wake + HUD + judge gate
           files: app/build/outputs/apk/debug/app-debug.apk
