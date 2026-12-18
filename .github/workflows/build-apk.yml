@@ -52,6 +52,12 @@ jobs:
           test "$(stat -c%s app/src/main/assets/kws/joiner.int8.onnx)" = "163380"
           test "$(stat -c%s app/src/main/assets/kws/tokens.txt)" = "5006"
           ls -lh app/src/main/assets/kws/
+      - name: Download Silero VAD model (v2.13)
+        run: |
+          set -e
+          curl -L --fail --retry 3 -o app/src/main/assets/silero_vad.int8.onnx https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/silero_vad.int8.onnx
+          ls -lh app/src/main/assets/silero_vad.int8.onnx
+          test "$(stat -c%s app/src/main/assets/silero_vad.int8.onnx)" = "212860"
       - run: gradle wrapper --gradle-version 8.10.2
       - run: ./gradlew assembleDebug --stacktrace
       - run: ls -lh app/build/outputs/apk/debug/app-debug.apk
@@ -61,6 +67,6 @@ jobs:
           path: app/build/outputs/apk/debug/app-debug.apk
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: v2.12
-          name: PhonePilot v2.12 - KWS wake + HUD + judge gate
+          tag_name: v2.15
+          name: PhonePilot v2.15 - natural voice prosody + voice picker
           files: app/build/outputs/apk/debug/app-debug.apk
