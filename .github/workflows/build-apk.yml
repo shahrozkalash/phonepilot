@@ -102,6 +102,6 @@ jobs:
           path: app/build/outputs/apk/debug/app-debug.apk
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: v2.31
-          name: Orbit v2.31 - research mode + rename (hey orbit)
+          tag_name: v2.32
+          name: Orbit v2.32 - student bundle, English tutor, PDF, screen recording
           files: app/build/outputs/apk/debug/app-debug.apk
