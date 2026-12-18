@@ -83,16 +83,16 @@ jobs:
           test "$(stat -c%s app/src/main/assets/minilm/vocab.txt)" = "231508"
           du -sh app/src/main/assets/piper app/src/main/assets/zipformer app/src/main/assets/minilm
 - name: Download Piper Urdu voice (v2.21)
-    run: |
-      set -e
-      mkdir -p app/src/main/assets/piper-ur
-      curl -L --fail --retry 3 -o /tmp/piper-ur.tar.bz2 https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-ur_PK-fasih-medium.tar.bz2
-      test "$(stat -c%s /tmp/piper-ur.tar.bz2)" = "67227718"
-      test "$(sha256sum /tmp/piper-ur.tar.bz2 | cut -d' ' -f1)" = "de64e03109f3c896b7cf910db6d9ffd2703e3d665580d9a19bedbf3e0760d0e4"
-      tar --no-same-owner -xjf /tmp/piper-ur.tar.bz2 -C /tmp
-      cp -r /tmp/vits-piper-ur_PK-fasih-medium/. app/src/main/assets/piper-ur/
-      test "$(stat -c%s app/src/main/assets/piper-ur/ur_PK-fasih-medium.onnx)" = "63532169"
-      ls -lh app/src/main/assets/piper-ur/
+  run: |
+    set -e
+    mkdir -p app/src/main/assets/piper-ur
+    curl -L --fail --retry 3 -o /tmp/piper-ur.tar.bz2 https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-ur_PK-fasih-medium.tar.bz2
+    test "$(stat -c%s /tmp/piper-ur.tar.bz2)" = "67227718"
+    test "$(sha256sum /tmp/piper-ur.tar.bz2 | cut -d' ' -f1)" = "de64e03109f3c896b7cf910db6d9ffd2703e3d665580d9a19bedbf3e0760d0e4"
+    tar --no-same-owner -xjf /tmp/piper-ur.tar.bz2 -C /tmp
+    cp -r /tmp/vits-piper-ur_PK-fasih-medium/. app/src/main/assets/piper-ur/
+    test "$(stat -c%s app/src/main/assets/piper-ur/ur_PK-fasih-medium.onnx)" = "63532169"
+    ls -lh app/src/main/assets/piper-ur/
       - run: gradle wrapper --gradle-version 8.10.2
       - run: ./gradlew assembleDebug --stacktrace
       - run: ls -lh app/build/outputs/apk/debug/app-debug.apk
