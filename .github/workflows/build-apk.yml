@@ -58,6 +58,30 @@ jobs:
           curl -L --fail --retry 3 -o app/src/main/assets/silero_vad.int8.onnx https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/silero_vad.int8.onnx
           ls -lh app/src/main/assets/silero_vad.int8.onnx
           test "$(stat -c%s app/src/main/assets/silero_vad.int8.onnx)" = "212860"
+      - name: Download Piper voice + Zipformer ASR + MiniLM (v2.18, 1GB budget)
+        run: |
+          set -e
+          mkdir -p app/src/main/assets/piper app/src/main/assets/zipformer app/src/main/assets/minilm
+          curl -L --fail --retry 3 -o /tmp/piper.tar.bz2 https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-en_US-kristin-medium.tar.bz2
+          test "$(stat -c%s /tmp/piper.tar.bz2)" = "67259230"
+          test "$(sha256sum /tmp/piper.tar.bz2 | cut -d' ' -f1)" = "c2206f572df2956c50b1ae3367eebce3853c663e890cba8048cd62b1e4dbe6c7"
+          tar --no-same-owner -xjf /tmp/piper.tar.bz2 -C /tmp
+          cp -r /tmp/vits-piper-en_US-kristin-medium/. app/src/main/assets/piper/
+          test "$(stat -c%s app/src/main/assets/piper/en_US-kristin-medium.onnx)" = "63531507"
+          base=https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-en-2023-06-26/resolve/main
+          curl -L --fail --retry 3 -o app/src/main/assets/zipformer/encoder.int8.onnx $base/encoder-epoch-99-avg-1-chunk-16-left-128.int8.onnx
+          curl -L --fail --retry 3 -o app/src/main/assets/zipformer/decoder.onnx $base/decoder-epoch-99-avg-1-chunk-16-left-128.onnx
+          curl -L --fail --retry 3 -o app/src/main/assets/zipformer/joiner.onnx $base/joiner-epoch-99-avg-1-chunk-16-left-128.onnx
+          curl -L --fail --retry 3 -o app/src/main/assets/zipformer/tokens.txt $base/tokens.txt
+          test "$(stat -c%s app/src/main/assets/zipformer/encoder.int8.onnx)" = "71083163"
+          test "$(sha256sum app/src/main/assets/zipformer/encoder.int8.onnx | cut -d' ' -f1)" = "563fde436d16cf7607cf408cd6b30909819d03162652ef389c2450ced3f45ac1"
+          test "$(stat -c%s app/src/main/assets/zipformer/decoder.onnx)" = "2092621"
+          test "$(stat -c%s app/src/main/assets/zipformer/joiner.onnx)" = "1026405"
+          curl -L --fail --retry 3 -o app/src/main/assets/minilm/model_quantized.onnx https://huggingface.co/Xenova/all-MiniLM-L6-v2/resolve/main/onnx/model_quantized.onnx
+          curl -L --fail --retry 3 -o app/src/main/assets/minilm/vocab.txt https://huggingface.co/Xenova/all-MiniLM-L6-v2/resolve/main/vocab.txt
+          test "$(stat -c%s app/src/main/assets/minilm/model_quantized.onnx)" = "22972370"
+          test "$(stat -c%s app/src/main/assets/minilm/vocab.txt)" = "231508"
+          du -sh app/src/main/assets/piper app/src/main/assets/zipformer app/src/main/assets/minilm
       - run: gradle wrapper --gradle-version 8.10.2
       - run: ./gradlew assembleDebug --stacktrace
       - run: ls -lh app/build/outputs/apk/debug/app-debug.apk
@@ -67,6 +91,6 @@ jobs:
           path: app/build/outputs/apk/debug/app-debug.apk
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: v2.15
-          name: PhonePilot v2.15 - natural voice prosody + voice picker
+          tag_name: v2.18
+          name: PhonePilot v2.18 - Piper voice + Zipformer hearing + MiniLM memory
           files: app/build/outputs/apk/debug/app-debug.apk
