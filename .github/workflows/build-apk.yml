@@ -91,6 +91,6 @@ jobs:
           path: app/build/outputs/apk/debug/app-debug.apk
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: v2.19
-          name: PhonePilot v2.19 - proactive + personal search + summarize
+          tag_name: v2.20
+          name: PhonePilot v2.20 - pronunciation + translate + document QA
           files: app/build/outputs/apk/debug/app-debug.apk
