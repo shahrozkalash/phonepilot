@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="PhonePilot">
+<meta name="theme-color" content="#1b1440">
+<title>PhonePilot</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-512.png">
+<link rel="icon" href="icon-512.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="brand">PhonePilot <span class="ver">iPhone</span></div>
+  <button id="gearBtn" class="gear" aria-label="Settings">⚙ Settings</button>
+</header>
+
+<main id="home">
+  <div id="blob" class="blob idle" aria-hidden="true">
+    <div class="eye left"></div><div class="eye right"></div>
+    <div class="cheek left"></div><div class="cheek right"></div>
+    <div class="mouth"></div><div class="spark">✦</div>
+  </div>
+  <p id="stateLine" class="state">Hi Sheroz, I am Pilot.</p>
+
+  <section class="board" aria-live="polite">
+    <h2>Whiteboard</h2>
+    <div id="boardText">Tap Talk when you want to talk. I will not open chat by myself.</div>
+  </section>
+
+  <button id="talkBtn" class="pill primary">💬 Talk with Pilot · 10 min</button>
+  <button id="micBtn" class="pill">🎤 Tap and speak a command</button>
+
+  <form id="typeForm" class="typeRow">
+    <input id="typeInput" type="text" placeholder="Type to Pilot…" autocomplete="off" enterkeyhint="send">
+    <button type="submit" aria-label="Send">▶</button>
+  </form>
+  <p class="hint">English by default · ⚙ gear inside the app = all settings</p>
+</main>
+
+<section id="gearPanel" class="panel hidden" aria-label="Settings">
+  <button class="back" data-close>← Back to Pilot</button>
+  <h2>⚙ Settings</h2>
+  <label class="row"><span>Urdu replies</span><input type="checkbox" id="urduToggle"></label>
+  <label class="row"><span>Speak replies aloud</span><input type="checkbox" id="speakToggle" checked></label>
+  <label class="row"><span>Your name</span><input type="text" id="nameInput" placeholder="Sheroz"></label>
+  <div class="card">
+    <h3>Pilot Brain engine</h3>
+    <p id="brainStatus">Local dialogue engine (offline, in this page). Temporary Qwen / own smart brain slot is ready — see README_IPHONE.md for why WebLLM Qwen 1.5B is not bundled on iPhone today.</p>
+  </div>
+  <div class="card">
+    <h3>Taught words</h3>
+    <ul id="taughtList"></ul>
+    <button id="quizBtn" class="pill small">Quiz my language</button>
+  </div>
+  <div class="card">
+    <h3>Lists</h3>
+    <ul id="listView"></ul>
+  </div>
+  <div class="card">
+    <h3>iPhone limits (Apple rules)</h3>
+    <p>No background “hey pilot”, no tapping other apps, no reading all notifications, no floating bubble. Talk, teach, quiz, lists, memory and search work here.</p>
+  </div>
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>
