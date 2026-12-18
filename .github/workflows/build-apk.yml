@@ -82,6 +82,14 @@ jobs:
           test "$(stat -c%s app/src/main/assets/minilm/model_quantized.onnx)" = "22972370"
           test "$(stat -c%s app/src/main/assets/minilm/vocab.txt)" = "231508"
           du -sh app/src/main/assets/piper app/src/main/assets/zipformer app/src/main/assets/minilm && mkdir -p app/src/main/assets/piper-ur && curl -L --fail --retry 3 -o /tmp/piper-ur.tar.bz2 https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-ur_PK-fasih-medium.tar.bz2 && test "$(stat -c%s /tmp/piper-ur.tar.bz2)" = "67227718" && test "$(sha256sum /tmp/piper-ur.tar.bz2 | cut -d' ' -f1)" = "de64e03109f3c896b7cf910db6d9ffd2703e3d665580d9a19bedbf3e0760d0e4" && tar --no-same-owner -xjf /tmp/piper-ur.tar.bz2 -C /tmp && cp -r /tmp/vits-piper-ur_PK-fasih-medium/. app/src/main/assets/piper-ur/ && test "$(stat -c%s app/src/main/assets/piper-ur/ur_PK-fasih-medium.onnx)" = "63532169" && ls -lh app/src/main/assets/piper-ur/
+      - name: Download temporary Pilot Brain Qwen 1.5B GGUF (v2.30)
+        run: |
+          set -e
+          mkdir -p app/src/main/assets/brain
+          curl -L --fail --retry 3 -o app/src/main/assets/brain/qwen2.5-1.5b-instruct-q4_k_m.gguf https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/qwen2.5-1.5b-instruct-q4_k_m.gguf
+          test "$(stat -c%s app/src/main/assets/brain/qwen2.5-1.5b-instruct-q4_k_m.gguf)" = "1117320736"
+          test "$(sha256sum app/src/main/assets/brain/qwen2.5-1.5b-instruct-q4_k_m.gguf | cut -d' ' -f1)" = "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"
+          ls -lh app/src/main/assets/brain/
       - run: gradle wrapper --gradle-version 8.10.2
       - run: ./gradlew assembleDebug --stacktrace
       - run: ls -lh app/build/outputs/apk/debug/app-debug.apk
@@ -91,6 +99,6 @@ jobs:
           path: app/build/outputs/apk/debug/app-debug.apk
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: v2.29
-          name: PhonePilot v2.29 - design + icon + home fix
+          tag_name: v2.30
+          name: PhonePilot v2.30 - Pilot Brain temporary Qwen, own brain training
           files: app/build/outputs/apk/debug/app-debug.apk
