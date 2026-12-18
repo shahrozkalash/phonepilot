@@ -91,6 +91,6 @@ jobs:
           path: app/build/outputs/apk/debug/app-debug.apk
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: v2.18
-          name: PhonePilot v2.18 - Piper voice + Zipformer hearing + MiniLM memory
+          tag_name: v2.19
+          name: PhonePilot v2.19 - proactive + personal search + summarize
           files: app/build/outputs/apk/debug/app-debug.apk
