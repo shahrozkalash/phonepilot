@@ -102,6 +102,6 @@ jobs:
           path: app/build/outputs/apk/debug/app-debug.apk
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: v2.47
-          name: Orbit v2.47 - clean settings, voice, mishear guard
+          tag_name: v2.49
+          name: Orbit v2.49 - add number, delete screenshots
           files: app/build/outputs/apk/debug/app-debug.apk
